@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halcyon — Car preorder</title>
+  <meta name="description" content="Preorder a Halcyon car. One order ID is issued and shared with you and the atelier.">
+  <meta name="theme-color" content="#1a1814">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top">
+        <img src="favicon.svg" width="28" height="28" alt="">
+        Halcyon
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#models">Models</a>
+        <a href="#method">How it works</a>
+        <a href="#lookup">Order lookup</a>
+        <a href="#desk">Atelier desk</a>
+      </nav>
+      <a class="btn small" href="#models">Preorder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">2027 preorder</p>
+          <h1>Reserve a car before it is built.</h1>
+          <p class="lede">Halcyon takes a limited number of preorders for each build. You leave with an order ID. The atelier receives the same ID. Confirmation, deposit, and delivery all use that number.</p>
+          <div class="hero-actions">
+            <a class="btn light" href="#models">View the four cars</a>
+            <a class="btn ghost" href="#lookup">Look up an order</a>
+          </div>
+          <ul class="facts">
+            <li>Deposit from $2,500</li>
+            <li>Order ID issued when you place it</li>
+            <li>Shared with you and the atelier</li>
+          </ul>
+        </div>
+        <figure class="hero-art">
+          <svg viewBox="0 0 720 250" role="img" aria-label="Side view of a Halcyon tourer">
+            <line x1="48" y1="196" x2="680" y2="196" stroke="#f3eee6" stroke-opacity="0.28" stroke-width="1.5"/>
+            <path fill="#f3eee6" d="M78 176c22-2 34-18 52-42 16-22 40-40 74-46 22-4 86-10 150-10 62 0 108 12 140 34 22 16 48 40 78 48 16 4 36 8 58 8 10 0 22 2 30 8v20H118c-8-18-24-22-40-20z"/>
+            <path fill="#1a1814" d="M214 92c28-12 62-16 96-16 34 2 62 10 86 24 8 18-6 28-46 32-48 6-96 4-136-8-18-6-22-16 0-32z"/>
+            <path fill="#1a1814" d="M430 108c22-6 40-4 62 8 6 10 2 18-16 22-22 4-40 2-52-6-8-6-6-16 6-24z"/>
+            <circle cx="196" cy="184" r="34" fill="#1a1814" stroke="#f3eee6" stroke-width="3"/>
+            <circle cx="548" cy="184" r="34" fill="#1a1814" stroke="#f3eee6" stroke-width="3"/>
+            <circle cx="196" cy="184" r="10" fill="#f3eee6"/>
+            <circle cx="548" cy="184" r="10" fill="#f3eee6"/>
+          </svg>
+          <figcaption>S1 tourer, chalk. One order number for both parties.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="models" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The build</p>
+          <h2>Four cars you can preorder.</h2>
+          <p class="lede">Each preorder is for one car. The listed price is the build price. The deposit is arranged with the atelier after your order ID is confirmed. This page does not take payment.</p>
+        </div>
+        <div id="model-grid" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="method" class="section section-tight">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">After you order</p>
+          <h2>One ID, two copies.</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span>01</span>
+            <h3>Specify the car</h3>
+            <p>Choose the model, paint, interior, and the delivery window you want on the build calendar.</p>
+          </li>
+          <li>
+            <span>02</span>
+            <h3>Place the preorder</h3>
+            <p>Leave your name and a way to reach you. Placing the order does not charge a card.</p>
+          </li>
+          <li>
+            <span>03</span>
+            <h3>Share the order ID</h3>
+            <p>The same ID is written on your copy and the atelier copy. Email both parties at once, or send the private record link.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="reserve" class="section reserve" hidden>
+      <div class="wrap" id="reserve-root"></div>
+    </section>
+
+    <section id="confirmation" class="section confirm" hidden>
+      <div class="wrap" id="confirmation-root"></div>
+    </section>
+
+    <section id="lookup" class="section">
+      <div class="wrap lookup-panel">
+        <div>
+          <p class="kicker">Either party</p>
+          <h2>Look up an order ID.</h2>
+          <p class="lede">If this browser placed the order or opened its private link, the ID will open the same record the other party holds.</p>
+        </div>
+        <form id="lookup-form">
+          <label class="field">
+            <span class="field-label">Order ID</span>
+            <input name="orderId" autocomplete="off" spellcheck="false" placeholder="HC-261130-K7QM" aria-describedby="lookup-msg">
+          </label>
+          <button class="btn" type="submit">Find order</button>
+          <p id="lookup-msg" class="form-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="desk" class="section" hidden>
+      <div class="wrap">
+        <p class="kicker">Atelier desk</p>
+        <h2>Orders on this browser.</h2>
+        <p class="lede">Placing a preorder here, or opening a private record link here, files it for the atelier. Send the link or the email so the other party receives the same order ID.</p>
+        <div id="desk-list"></div>
+        <p class="desk-back"><a class="text-link" href="#models">Back to the cars</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Halcyon Atelier</strong>
+        <p>Preorders for the 2027 build. A confirmation on this site is a request for a build slot, read against the shared order ID.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#models">Models</a>
+        <a href="#lookup">Order lookup</a>
+        <a href="#desk">Atelier desk</a>
+      </nav>
+    </div>
+  </footer>
+
+  <p id="live" class="sr" aria-live="polite"></p>
+  <div id="toast" class="toast" hidden role="status"></div>
+  <noscript>
+    <p class="wrap noscript">Halcyon needs JavaScript running in the browser to issue an order ID. The site does not use an account server.</p>
+  </noscript>
+  <script src="app.js"></script>
+</body>
+</html>
